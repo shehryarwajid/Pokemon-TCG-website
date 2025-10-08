@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Real vs Fake Pokémon Cards</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Pokemon_logo.png" alt="Pokemon Logo" class="logo">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="builder.html">Builder</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Real vs Fake — Identify Fake Pokémon Cards</h1>
+      <p class="lead">Daraz ya kisi marketplace se cards lene se pehle in checks ko follow karo — Urdu-style English tips provided.</p>
+    </section>
+
+    <section class="card">
+      <h2>Quick Comparison</h2>
+      <table class="compare" style="max-width:900px;margin:auto">
+        <thead><tr><th>Feature</th><th>Real Card</th><th>Fake Card</th></tr></thead>
+        <tbody>
+          <tr><td>Color & Print</td><td>Balanced, sharp</td><td>Over-bright / washed / blurry</td></tr>
+          <tr><td>Card Back (Poké Ball)</td><td>Centered & clear</td><td>Off-center / wrong shade</td></tr>
+          <tr><td>Card Thickness</td><td>Sturdy, slightly flexible</td><td>Too thin or floppy</td></tr>
+          <tr><td>Font & Text</td><td>Consistent fonts & spacing</td><td>Misaligned letters / different font</td></tr>
+          <tr><td>Holographic</td><td>Even holo layer / pattern</td><td>Random dots or no holo</td></tr>
+          <tr><td>Set Symbol & Rarity</td><td>Correct icon</td><td>Missing / wrong icon</td></tr>
+        </tbody>
+      </table>
+      <p class="muted small" style="margin-top:8px">Tip: If price is very low for a rare/holo card, be suspicious — “if it looks too cheap, double check”.</p>
+    </section>
+
+    <section class="card">
+      <h2>Visual Gallery — Side by side</h2>
+      <div class="cards-row" style="justify-content:center">
+        <div style="max-width:340px" class="card-thumb">
+          <img src="https://archives.bulbagarden.net/media/upload/3/39/Base_Set_Charizard.jpg" alt="Real Charizard">
+          <div class="small"><strong>Example Real-ish</strong><br>Sharper colors, holo look</div>
+        </div>
+
+        <div style="max-width:340px" class="card-thumb">
+          <img src="https://i.imgur.com/1BfEumL.png" alt="Fake example">
+          <div class="small"><strong>Example Fake-ish</strong><br>Printing & color issues</div>
+        </div>
+      </div>
+      <p class="muted small">(Images are examples — real verification must use physical checks like thickness & light test.)</p>
+    </section>
+
+    <section class="card">
+      <h2>Practical Checks (Fast)</h2>
+      <ol class="muted" style="text-align:left;max-width:900px;margin:auto">
+        <li><strong>Back-Center Check:</strong> Compare Poké Ball center with another known real card.</li>
+        <li><strong>Light Test:</strong> Hold card up to strong light — real printed cards often show a thin inner layer pattern; many fakes let too much light through or show printing artifacts.</li>
+        <li><strong>Holo & Pattern:</strong> Real holo patterns are consistent for set (not random speckle).</li>
+        <li><strong>Edges & Corners:</strong> Real cards have smooth rounded corners; poor cutting or pixelized edges suggest fake.</li>
+        <li><strong>Font & Spacing:</strong> Compare attack names, energy costs and copyright lines at bottom — fake often have wrong spacing/typos.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Interactive Mini-Test — Guess Real or Fake</h2>
+      <p class="muted">Click the image you think is <strong>REAL</strong>. (Score saved locally in your browser.)</p>
+
+      <div id="rvf_quiz" class="cards-row" style="justify-content:center"></div>
+      <div id="rvf_result" class="muted" style="margin-top:8px;text-align:center"></div>
+      <div style="text-align:center;margin-top:12px">
+        <button id="rvf_next" class="btn btn-ghost">Next</button>
+        <button id="rvf_view_tips" class="btn">Show Tips</button>
+      </div>
+    </section>
+
+    <section class="card" id="rvf_tips" style="display:none">
+      <h3>Tips — Quick checklist</h3>
+      <ul class="muted" style="text-align:left;max-width:900px;margin:auto">
+        <li>Compare card back with known real card.</li>
+        <li>Check holo pattern consistency and set code.</li>
+        <li>Look for typos/strange fonts in small print.</li>
+        <li>Ask seller for close-up photos (corners/edge/back).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">Practice these checks when buying online. Agar tum chaho, main ek printable PDF checklist bana dun — bolo.</footer>
+</body>
+</html>

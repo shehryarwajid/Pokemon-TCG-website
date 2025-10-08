@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pokémon TCG Full Tutorial</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div>
+<!--       <style>{`/* Custom CSS for the guide (non-Tailwind fallback) */
+        .ptcg-container { max-width: 1024px; margin: 0 auto; padding: 24px; font-family: Inter, Roboto, sans-serif; }
+        .ptcg-header { display: flex; flex-direction: column; gap: 8px; }
+        .ptcg-title { font-size: 2rem; font-weight: 800; }
+        .ptcg-section { background: #ffffff; border-radius: 12px; padding: 18px; box-shadow: 0 6px 18px rgba(15,23,42,0.06); }
+        .ptcg-h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; }
+        .ptcg-list { margin-left: 1.25rem; color: #334155; }
+        .ptcg-code { background:#0f172a; color:#e6eef8; padding:12px; border-radius:8px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; overflow:auto }
+        @media (min-width: 768px) { .ptcg-title { font-size: 2.5rem; } }
+      `}</style> -->
+
+      <div>
+	    <header class="site-header">
+         <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Pokemon_logo.png" alt="Pokémon Logo" class="logo">
+         <nav>
+            <a href="index.html" class="navlink">Home</a>
+            <a href="learn.html" class="navlink">Learn</a>
+            <a href="login.html" class="navlink">Login</a>
+            <a href="profile.html" class="navlink">Profile</a>
+         </nav>
+        </header>
+ <!--        <header class="ptcg-header"> -->
+<!--          <img 
+          src="https://upload.wikimedia.org/wikipedia/commons/9/98/International_Pok%C3%A9mon_logo.svg" 
+          alt="Pokémon Logo" 
+          />
+         <h1 class="ptcg-title">Pokémon TCG — How to Play</h1>
+         <p>Ye website tumhe Pokémon Trading Card Game ka poora tareeqa simple Urdu style me batati hai.</p>
+
+         <nav class="ptcg-nav">
+          <ul>
+            <li><a href="#structure">Structure</a></li>
+            <li><a href="#setup">Setup</a></li>
+            <li><a href="#cards">Cards</a></li>
+            <li><a href="#example">Examples</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+         </nav>
+        </header> -->
+
+
+        <main class="container">
+          <!-- {/* Basic Structure */} -->
+          <section class="card">
+            <h2>Basic Structure — Game ka base</h2>
+            <p>
+              Pokemon TCG me kuch basic cheezein hoti hain jo har match me payi jati
+              hain. Neeche har ek ka simple urdu-style bayan hai lekin technical
+              lafz English me diye gaye hain.
+            </p>
+            <ul class="ptcg-list list-disc space-y-2">
+              <li>
+                <strong>Deck :</strong> Tumhara 60-card Deck hota hai jise tum match
+                se pehle shuffle karte ho.
+              </li>
+              <li>
+                <strong>Active Pokémon :</strong> Wo Pokémon jo fronte
+                pe rehta hai aur attack karta hai.
+              </li>
+              <li>
+                <strong>Bench :</strong> Peechhe tak max 5 Pokémon rakh sakte ho
+                jo zarurat par Active ban sakte hain.
+              </li>
+              <li>
+                <strong>Prize Cards :</strong> Match shuru hone se pehle top
+                6 cards alag karlo; har Knock Out par ek Prize Card milta hai.
+              </li>
+              <li>
+                <strong>Hand :</strong> Wo cards jo tum draw karte ho aur apne
+                turn me play karte ho.
+              </li>
+            </ul>
+          </section>
+
+          <!-- {/* Deck Composition - NEW */} -->
+          <section class="card">
+            <h2>Deck Composition — Deck me kaunse types aur kitne?</h2>
+            <p>
+              Ek legal Deck hamesha <strong>60 cards</strong> ka hota hai. Game ke
+              rules ke mutabiq kuch limits aur recommendations hain jo neeche diye
+              gaye hain:
+            </p>
+            <ul>
+              <li>
+                <strong>Card-type limits:</strong> Rule yeh hai ke aap generally kisi
+                ek named card ki <strong>maximum 4 copies</strong> rakh sakte ho (same
+                card name). <em>Exception:</em> Basic Energy cards par yeh limit
+                lagu nahin hoti — aap unlimited Basic Energy rakh sakte ho.
+              </li>
+              <li>
+                <strong>Common card types:</strong> Pokémon cards, Trainer cards
+                (Items, Supporters, Stadiums) aur Energy cards.
+              </li>
+              <li>
+                <strong>Typical deck breakdown (recommended example):</strong>
+                <ul>
+                  <li>~15–20 Pokémon cards</li>
+                  <li>~25–30 Trainer cards (draw/search/heal/support)</li>
+                  <li>~10–20 Energy cards (depends on your deck’s energy needs)</li>
+                </ul>
+                <p>Yeh sirf ek guideline hai — meta aur
+                deck archetype ke hisaab se numbers change honge (e.g. Energy-heavy
+                attackers wale decks me Energy zyada rakhni parti hai).</p>
+              </li>
+              <li>
+                <strong>Why limits matter:</strong> 4-copy rule se game balance rehta hai
+                aur decks ko variety rakhne ka pressure milta hai. Basic Energy
+                unlimited hone se Energy consistency maintain hoti hai.
+              </li>
+            </ul>
+            <div>
+              <h4>Example: A simple aggressive deck</h4>
+              <p>Is deck me aise cards ho sakte hain: 18 Pokémon, 30
+              Trainer, 12 Energy — total 60.</p>
+            </div>
+          </section>
+
+          <!-- {/* Setup */} -->
+          <section class="card">
+            <h2>Setup — Match shuru karna</h2>
+            <ol>
+              <li>Har player apna 60-card Deck achhi tarah shuffle karta hai.</li>
+              <li>Donon players 7 cards draw karte hain as starting Hand.</li>
+              <li>Ek Basic Pokémon ko Active position me rakho aur chaaho to
+                Bench par up to 5 Basic Pokémon rakh lo.</li>
+              <li>Jab starting Hand me koi Basic Pokémon na ho toh mulligan karo:
+                apna hand reveal karo, shuffle karo aur naya 7-card hand lo.</li>
+              <li>Top se 6 cards alag kar ke Prize Cards bana lo, face-down rakhna hai.</li>
+              <li>Coin toss ya koi tareeqa use karke decide karo kaun pehle start karega.
+              </li>
+            </ol>
+          </section>
+
+          <!-- {/* Turn Structure */} -->
+          <section class="card">
+            <h2>Turn Structure — Tumhari bārī me kya kar saktay ho</h2>
+            <p>
+              Har turn me kuch common steps hote hain. Tum order thoda change kar sakte
+              ho magar attack hamesha turn ke end par hota hai.
+            </p>
+            <ul>
+              <li><strong>Draw:</strong> Turn ke start me ek card draw karo.</li>
+              <li><strong>Play Basic Pokémon:</strong> Agar haath me koi Basic Pokémon
+                hai to use Bench par rakh sakte ho.</li>
+              <li><strong>Attach Energy:</strong> Sirf ek Basic Energy per turn attach
+                kar sakte ho jab tak koi effect zyada na bataye.</li>
+              <li><strong>Evolve:</strong> Agar koi Pokémon pichle turn se field me hai
+                to usko evolve karke Stage 1/2 bana sakte ho.</li>
+              <li><strong>Play Trainer:</strong> Item/Supporter/Stadium use kar sakte ho
+                apne effects ke mutabiq.</li>
+              <li><strong>Retreat:</strong> Active Pokémon ko Bench par bhejne ke liye
+                retreat cost pay karo (Energy discard karke).</li>
+              <li><strong>Attack:</strong> Jo bhi attacks tumhare Active Pokémon par
+                likhe hain aur jin ki energy requirements puri hain, unko use karo —
+                attack ke baad turn khatam hota hai.</li>
+            </ul>
+          </section>
+
+          <!-- {/* Cards Detailed */} -->
+          <section class="card">
+            <h2>Cards Detailed — Har card kya karta hai</h2>
+            <p>
+              Neeche common card types aur unka Urdu-style matlab diya gaya hai, lekin
+              term English me rakhi gai hai.
+            </p>
+
+            <h3>Pokémon Cards </h3>
+            <ul>
+              <li><strong>HP:</strong> Hit Points — jab damage HP se barh jaye to Knock Out.</li>
+              <li><strong>Attacks:</strong> Jo damage karte hain; inko chalane ke liye Energy chahiye.</li>
+              <li><strong>Ability:</strong> Kuch Pokémon ke paas special Ability hoti hai jo extra
+                effect deti hai (attack nahin hota, lekin game ko badal sakta hai).</li>
+              <li><strong>Weakness:</strong> Kisi type se double damage mil sakta hai (×2).</li>
+              <li><strong>Resistance:</strong> Kisi type se damage kam ho sakta hai (e.g. −20).</li>
+              <li><strong>Retreat Cost:</strong> Agar tum Active Pokémon ko replace karna chaho
+                to energy discard karni parti hai — yeh retreat cost hoti hai.</li>
+            </ul>
+
+            <h3>Energy Cards </h3>
+            <p>
+              Energy cards attacks chalane ke liye lagti hain. Basic Energy types jaise
+              Fire, Water, Lightning etc. hoti hain. Kuch Special Energy additional
+              effects bhi deti hain.
+            </p>
+
+            <h3>Trainer Cards </h3>
+            <p>
+              Trainer cards me Items, Supporters aur Stadiums aate hain. Item generally
+              ek choti effect dete hain aur multiple use ho sakte hain; Supporter powerful
+              effects dete hain lekin usually ek per turn; Stadium puri table par effect
+              karte hain jab tak koi aur Stadium na aaye.
+            </p>
+          </section>
+
+          <!-- {/* Abilities Section */} -->
+          <section class="card">
+            <h2>Ability, Weakness aur Resistance</h2>
+            <ul>
+              <li><strong>Ability:</strong> Kuch Pokémon ke paas Ability hoti hai jo turn
+                ke kuch waqt me automatic ya manual effect deti hai. Yeh attack nahin hota.
+              </li>
+              <li><strong>Weakness:</strong> Agar opponent ka attack us type se match kare
+                jo tumhare Pokémon ki Weakness me ho to damage usually ×2 ho jata hai.
+              </li>
+              <li><strong>Resistance:</strong> Agar tumhara Pokémon kisi type ka Resistance
+                rakhta hai to us type ka damage kam ho jata hai (aksar −20 ya −30).
+              </li>
+            </ul>
+          </section>
+
+          <!-- {/* Example Battle */} -->
+          <section class="card">
+            <h2>Example Battle — Ek short example</h2>
+            <p>
+              Chalo ek chhota example lete hain: Player A ka Active Pokémon Pikachu (60
+              HP) aur Player B ka Active Pokémon Charmander (70 HP). Dono ke paas Energy
+              cards hain.
+            </p>
+            <ol>
+              <li>Player A turn 1: Draw karta hai, Pikachu par Lightning Energy attach karta hai —
+                abhi attack ke liye energy kam hai.</li>
+              <li>Player B turn 1: Fire Energy attach karta hai aur Charmander "Scratch" se 10
+                damage karta hai — Pikachu ab 50 HP par aagaya.</li>
+              <li>Player A turn 2: Dusri Lightning attach karke Pikachu "Thunder Jolt" se 30 damage
+                karta hai — Charmander 40 HP par.</li>
+              <li>Player B turn 2: Fire Energy attach karke Charmander phir se attack karta hai —
+                Pikachu knock out ho sakta hai agar damage barh jaye.</li>
+              <li>Jab koi Pokémon Knock Out hota hai to uska owner Prize Card deta hai aur
+                Knock Out count record hota hai.</li>
+            </ol>
+          </section>
+
+          <!-- {/* Winning and Tips */} -->
+          <section class="card">
+            <h2>Winning Conditions aur Tips</h2>
+            <ul>
+              <li><strong>Jeet:</strong> Agar tum 6 Prize Cards lelete ho to tum jeet jaate ho.</li>
+              <li>Agar opponent ke paas field par koi Pokémon na bache to bhi tum jeet jaate ho.</li>
+              <li>Agar opponent deck se card draw na kar paye to wo bhi haar jata hai.</li>
+              <li><strong>Tips:</strong> Energy balance rakho, draw support include karo, aur
+                Weakness/Resistance ka khayal rakho jab attackers choose karo.</li>
+            </ul>
+          </section>
+
+        <!--   {/* FAQ */} -->
+          <section class="card">
+            <h2>FAQ — Aksar puche jane wale sawaal</h2>
+            <dl>
+              <div>
+                <dt>Ek booster pack me kitne cards hote hain?</dt>
+                <dd>Generally 10 cards per booster pack, yani 4-pack me takriban 40 cards.</dd>
+              </div>
+              <div>
+                <dt>Kya main ek se zyada Energy per turn attach kar sakta hoon?</dt>
+                <dd>Normal rule yehi hai ke sirf ek Basic Energy per turn attach hoti hai, jab tak koi card zyada allow na kare.</dd>
+              </div>
+              <div>
+                <dt>Deck khatam ho jaye to kya hota hai?</dt>
+                <dd>Agar turn ke start me card draw karna ho aur deck khatam ho to aap haar jaate ho.</dd>
+              </div>
+            </dl>
+          </section>
+
+			<footer class="site-footer"><a href="index.html">Back to Home</a></footer>
+        </main>
+      </div>
+    </div>
+</body>
+</html>
