@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Login / Register — Pokémon TCG Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Pokemon_logo.png" alt="Pokémon Logo" class="logo">
+    <nav>
+      <a href="index.html" class="navlink">Home</a>
+      <a href="learn.html" class="navlink">Learn</a>
+      <a href="profile.html" class="navlink">Profile</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Login / Register</h1>
+      <p class="muted">Apna username aur password set karo. Data browser me localStorage me save hogi.</p>
+
+      <div class="grid-2" style="gap:18px">
+        <div class="card">
+          <h3>Register — Naya account banao</h3>
+          <label>Username</label>
+          <input id="reg_user" type="text" placeholder="e.g., ash123">
+          <label>Password</label>
+          <input id="reg_pass" type="password" placeholder="password">
+          <label>Display Name (how others see you)</label>
+          <input id="reg_name" type="text" placeholder="Trainer Ash">
+          <div style="margin-top:8px">
+            <button id="btnRegister" class="btn btn-primary">Register</button>
+          </div>
+          <div id="regMsg" class="muted" style="margin-top:8px"></div>
+        </div>
+
+        <div class="card">
+          <h3>Login — Pehle se registered?</h3>
+          <label>Username</label>
+          <input id="login_user" type="text" placeholder="username">
+          <label>Password</label>
+          <input id="login_pass" type="password" placeholder="password">
+          <div style="margin-top:8px">
+            <button id="btnLogin" class="btn btn-primary">Login</button>
+            <button id="btnLogout" class="btn btn-ghost" style="display:none">Logout</button>
+          </div>
+          <div id="loginMsg" class="muted" style="margin-top:8px"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h4>Notes</h4>
+        <ul class="muted">
+          <li>Accounts are stored locally (demo only).</li>
+          <li>Profile page shows your name, badges, saved decks and quiz scores.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a href="index.html" style="color:var(--accent)">Back to Home</a></footer>
+</body>
+</html>

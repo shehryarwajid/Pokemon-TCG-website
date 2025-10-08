@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Quiz — Pokémon TCG Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Pokemon_logo.png" alt="Pokémon Logo" class="logo">
+    <nav>
+      <a href="index.html" class="navlink">Home</a>
+      <a href="learn.html" class="navlink">Learn</a>
+      <a href="builder.html" class="navlink">Builder</a>
+      <a href="battle.html" class="navlink">Battle</a>
+      <a href="quiz.html" class="navlink">Quiz</a>
+      <a href="profile.html" class="navlink">Profile</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Quiz — Test your Pokémon TCG knowledge</h1>
+      <p class="lead">Choose the correct answer. Urdu-style feedback will show. Scores are saved to your profile when logged in.</p>
+
+      <div id="quiz_area" class="card">
+        <div id="quiz_question" class="muted">Click Start to begin quiz.</div>
+        <div id="quiz_options" style="margin-top:10px"></div>
+      </div>
+
+      <div style="margin-top:8px" class="flex">
+        <button id="quiz_start" class="btn btn-primary">Start Quiz</button>
+        <button id="quiz_next" class="btn btn-ghost">Next</button>
+        <div id="quiz_score" style="margin-left:auto" class="muted">Score: 0 / 0</div>
+      </div>
+
+      <div id="quiz_msg" style="margin-top:8px" class="muted"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a href="index.html">Back</a></footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Battle — Pokémon TCG Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Pokemon_logo.png" alt="Pokémon Logo" class="logo">
+    <nav>
+      <a href="index.html" class="navlink">Home</a>
+      <a href="learn.html" class="navlink">Learn</a>
+      <a href="builder.html" class="navlink">Builder</a>
+      <a href="battle.html" class="navlink">Battle</a>
+      <a href="profile.html" class="navlink">Profile</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Battle Simulator — Advanced</h1>
+      <p class="lead">Choose Play vs AI or Play with Friend. You can use a saved deck (profile) or sample random decks.</p>
+
+      <div class="row">
+        <div style="flex:1">
+          <label>Mode</label>
+          <select id="battle_mode">
+            <option value="ai">Play vs AI</option>
+            <option value="local">Play with Friend (local)</option>
+          </select>
+
+          <label style="margin-top:8px">Deck Source</label>
+          <select id="battle_deck_source">
+            <option value="sample">Sample random deck</option>
+            <option value="profile_saved">Use your saved deck (first saved)</option>
+          </select>
+
+          <div style="margin-top:10px" class="flex">
+            <button id="battle_start" class="btn btn-primary">Start Battle</button>
+            <button id="battle_stop" class="btn btn-ghost">Stop / Reset</button>
+            <button id="battle_export" class="btn btn-ghost">Export Log</button>
+          </div>
+
+          <div style="margin-top:12px" class="card">
+            <h3>Console</h3>
+            <div id="battle_console" class="log">No battle running</div>
+            <div style="margin-top:8px" class="flex">
+              <button id="btn_draw" class="btn btn-primary">Draw</button>
+              <button id="btn_playbench" class="btn btn-ghost">Play to Bench</button>
+              <button id="btn_promote" class="btn btn-ghost">Promote Bench</button>
+              <button id="btn_attach" class="btn btn-ghost">Attach Energy</button>
+              <button id="btn_attack" class="btn btn-primary">Attack</button>
+              <button id="btn_end" class="btn btn-ghost">End Turn</button>
+            </div>
+          </div>
+        </div>
+
+        <aside style="width:380px">
+          <div class="card">
+            <h3>Player A</h3>
+            <div class="muted">Deck: <span id="pA_deck">0</span> Hand: <span id="pA_hand">0</span> Bench: <span id="pA_bench">0</span></div>
+            <div style="margin-top:8px"><strong>Active:</strong><div id="pA_active">—</div></div>
+            <div style="margin-top:8px"><strong>Bench:</strong><div id="pA_bench_list" class="bench"></div></div>
+            <div style="margin-top:8px"><strong>Hand:</strong><div id="pA_hand_list" class="cards-row"></div></div>
+          </div>
+
+          <div class="card" style="margin-top:8px">
+            <h3>Player B</h3>
+            <div class="muted">Deck: <span id="pB_deck">0</span> Hand: <span id="pB_hand">0</span> Bench: <span id="pB_bench">0</span></div>
+            <div style="margin-top:8px"><strong>Active:</strong><div id="pB_active">—</div></div>
+            <div style="margin-top:8px"><strong>Bench:</strong><div id="pB_bench_list" class="bench"></div></div>
+            <div style="margin-top:8px"><strong>Hand:</strong><div id="pB_hand_list" class="cards-row"></div></div>
+          </div>
+
+          <div class="card" style="margin-top:8px">
+            <h4>Game state</h4>
+            <div class="muted">Turn: <span id="battle_turn">-</span></div>
+            <div class="muted">Prizes — A: <span id="pA_prize">0</span> /3 | B: <span id="pB_prize">0</span> /3</div>
+          </div>
+        </aside>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer"><a href="index.html">Home</a></footer>
+</body>
+</html>

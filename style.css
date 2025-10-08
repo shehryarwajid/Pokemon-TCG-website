@@ -1,0 +1,34 @@
+:root{
+  --bg:#071226; --panel:#0f1724; --muted:#9aa6b2; --accent:#ffcb05; --accent2:#ff4444; --good:#16a34a;
+}
+*{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial}
+body{margin:0;background:linear-gradient(180deg,#041526,#031226);color:#e6f7ff}
+.site-header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:linear-gradient(90deg,#052a54,#062a4a);position:sticky;top:0;z-index:20}
+.logo{height:56px}
+nav{display:flex;gap:10px}
+.navlink{color:#d7f7ff;text-decoration:none;padding:6px 8px;border-radius:6px}
+.container{max-width:1100px;margin:18px auto;padding:14px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:10px;margin-bottom:12px;border:1px solid rgba(255,255,255,0.03)}
+.lead{color:var(--muted);margin:6px 0}
+.row{display:flex;gap:12px;align-items:center}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select,button{font:inherit}
+input[type="text"],input[type="password"],input[type="number"],select{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);background:transparent;color:#e6f7ff;width:100%}
+.btn{padding:8px 12px;border-radius:8px;border:0;cursor:pointer}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#08112b}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:#d7f7ff}
+.muted{color:var(--muted)}
+.cards-row{display:flex;gap:8px;flex-wrap:wrap}
+.card-thumb{padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02);min-width:160px}
+.small{font-size:13px;color:var(--muted)}
+.site-footer{padding:12px;text-align:center;color:var(--muted);margin-top:18px}
+.cards-row .card-thumb:hover{outline:2px solid rgba(255,203,5,0.12);cursor:pointer}
+@media(max-width:900px){.grid-2{grid-template-columns:1fr}}
+/* Learn & Real-vs-Fake extras */
+.compare { width:100%; border-collapse:collapse; margin-top:12px; }
+.compare th, .compare td { border:1px solid rgba(255,255,255,0.06); padding:10px; text-align:left; background: rgba(255,255,255,0.02); }
+.compare thead th { background: rgba(255,255,255,0.03); font-weight:700; }
+#rvf_quiz .card-thumb { max-width:280px; cursor:pointer; transition: transform .12s; }
+#rvf_quiz .card-thumb:hover { transform: translateY(-6px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+#rvf_quiz img { width:100%; height:180px; object-fit:cover; border-radius:8px; }
+#rvf_result { font-weight:700; }
