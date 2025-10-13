@@ -664,6 +664,83 @@ function battleDrawFor(player, announce=true){
   updateBattleUI();
   return c;
 }
+ 
+/* ========== CARD GALLERY & EVOLUTION ========== */
+function initGallery(){
+  if(!$id('galleryGrid')) return;
+  const search = $id('gallerySearch'); const filter = $id('galleryFilter'); const refresh = $id('galleryRefresh');
+  renderGallery();
+  search.addEventListener('input', ()=> renderGallery());
+  filter.addEventListener('change', ()=> renderGallery());
+  refresh.addEventListener('click', ()=> { renderGallery(); });
+  // modal close
+  $id('closeEvoModal')?.addEventListener('click', ()=> { $id('evoModal').style.display='none'; });
+  // click outside modal to close
+  $id('evoModal')?.addEventListener('click', (ev)=> { if(ev.target.id === 'evoModal') $id('evoModal').style.display='none'; });
+}
+
+function renderGallery(){
+  const grid = $id('galleryGrid'); if(!grid) return;
+  const q = ($id('gallerySearch')?.value||'').trim().toLowerCase();
+  const filter = $id('galleryFilter')?.value || 'all';
+  grid.innerHTML = '';
+  const imgMap = getImgMap();
+  // make responsive grid using cards-row class; we want consistent layout
+  CARD_DB.forEach(card => {
+    if(filter !== 'all' && card.type !== filter) return;
+    if(q && !card.name.toLowerCase().includes(q)) return;
+    const div = document.createElement('div'); div.className = 'card-thumb';
+    const img = imgMap[card.id] || card.img || '';
+    div.innerHTML = `${img?`<img src="${img}" alt="${card.name}">`:`<div style="font-weight:700;padding:20px">${card.type==='Pokémon'?'P':card.type==='Energy'?'E':'T'}</div>`}<div style="margin-top:8px;font-size:14px">${card.name}<div class="muted" style="font-size:11px">${card.id} • ${card.type}</div></div>`;
+    // if Pokémon, clickable to open evolution modal
+    if(card.type === 'Pokémon'){
+      div.style.cursor = 'pointer';
+      div.addEventListener('click', ()=> showEvolutionModal(card.id));
+    }
+    grid.appendChild(div);
+  });
+}
+
+/* Build evolution chain: back chain + current + forward chain */
+function getEvolutionChain(id){
+  const card = CARD_DB.find(c=>c.id === id); if(!card) return [];
+  // back chain
+  const back = [];
+  let prev = CARD_DB.find(c=>c.evolves_to === card.id);
+  while(prev){ back.unshift(prev); prev = CARD_DB.find(c=>c.evolves_to === prev.id); }
+  // forward chain
+  const forward = [card];
+  let cur = card;
+  while(cur && cur.evolves_to){ const nxt = CARD_DB.find(c=>c.id === cur.evolves_to); if(!nxt) break; forward.push(nxt); cur = nxt; }
+  return back.concat(forward);
+}
+
+function showEvolutionModal(id){
+  const modal = $id('evoModal'); const title = $id('evoTitle'); const body = $id('evoBody'); const chainDiv = $id('evoChain');
+  const chain = getEvolutionChain(id);
+  if(chain.length === 0) return;
+  title.innerText = `Evolution Chain — ${chain.map(c=>c.name).join(' → ')}`;
+  body.innerHTML = `Click any stage to <strong>add</strong> it to builder or view details.`;
+  chainDiv.innerHTML = '';
+  const imgMap = getImgMap();
+  chain.forEach(c=>{
+    const item = document.createElement('div'); item.className='evo-chain-item';
+    const img = imgMap[c.id] || c.img || '';
+    item.innerHTML = `${img?`<img src="${img}" alt="${c.name}">`:`<div style="height:120px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.03);border-radius:8px">${c.name}</div>`}<div style="margin-top:6px"><strong>${c.name}</strong><div class="muted">${c.id} • HP:${c.hp||'-'} ATK:${c.atk||'-'}</div></div>`;
+    // clicking a stage will add to builder deck (if builder exists) or show its details
+    item.addEventListener('click', ()=>{
+      // if builder present, add card to builderState
+      if(typeof addCardToBuilder === 'function'){
+        addCardToBuilder(c.id);
+        alert(`${c.name} added to builder deck (temp)`);
+      } else {
+        alert(`${c.name} selected`);
+      }
+    });
+    chainDiv.appendChild(item);
+  });
+  modal.style.display = 'flex';
+}
 
 /* ------------------------
    Image mapping helpers (used also in builder)
